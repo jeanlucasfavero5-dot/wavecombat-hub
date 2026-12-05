@@ -73,7 +73,7 @@ function attach(io, opts) {
   function criaPartida(socks, mode, cfg) {
     const id = 'm' + (++seq), n = socks.length;
     cfg = cfg || {};
-    const map = Number.isInteger(cfg.map) && cfg.map >= 0 && cfg.map <= 7 ? cfg.map : Math.floor(Math.random() * 8);
+    const map = Number.isInteger(cfg.map) && cfg.map >= 0 && cfg.map <= 11 ? cfg.map : Math.floor(Math.random() * 12);   // 12 biomas do jogo
     const stage = 1 + Math.floor(Math.random() * 3);
     const cfgOk = {
       time: [10, 15, 20].includes(cfg.time) ? cfg.time : 10,
@@ -117,7 +117,7 @@ function attach(io, opts) {
   const cfgSala = (c) => {
     c = c || {};
     return {
-      map: Number.isInteger(c.map) && c.map >= -1 && c.map <= 7 ? c.map : -1,
+      map: Number.isInteger(c.map) && c.map >= -1 && c.map <= 11 ? c.map : -1,
       mode: c.mode === '2v2' ? '2v2' : '1v1',
       df: [0, 1, 2].includes(c.df) ? c.df : 1,
       wind: ['n', 'off', 'hi'].includes(c.wind) ? c.wind : 'n',
